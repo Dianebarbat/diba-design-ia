@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Diba.design.ia, fondée par Diane Barbat, avec Arthur Raquin. Agents IA sur mesure pour les TPE et PME, avec la méthode du design thinking.">
+<meta name="description" content="Diba.design.ia, fondée par Diane Barbat, avec Arthur Raquin. Des outils IA sur mesure pour les TPE et PME, avec la méthode du design thinking.">
 <meta property="og:title" content="Diba.design.ia">
 <meta property="og:description" content="L'IA pensée pour votre entreprise : des solutions IA qui s'adaptent à votre quotidien.">
 <meta property="og:type" content="website">
@@ -139,6 +139,21 @@ button,input,textarea{font:inherit; color:inherit; letter-spacing:inherit}
 .punch h2{font-size:clamp(26px,3.6vw,40px); margin:22px auto 0; max-width:22ch; letter-spacing:-.03em}
 .punch p{color:var(--dark-fg-2); margin:18px auto 0; font-size:18px; max-width:44ch}
 .punch small{display:block; margin-top:28px; font-size:13px; color:var(--dark-fg-2); opacity:.8}
+.case-num{margin:64px auto 0; max-width:960px; border:1px solid var(--dark-line); border-radius:var(--r-l); background:rgba(255,255,255,.04); padding:36px 32px; text-align:left}
+@media (max-width:600px){.case-num{padding:28px 20px}}
+.punch .case-num p{margin:0; max-width:none}
+.cn-k{font-size:13px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--dark-accent)}
+.cn-steps{list-style:none; margin:22px 0 0; padding:0; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; counter-reset:cn}
+@media (max-width:860px){.cn-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.cn-steps{grid-template-columns:1fr}}
+.cn-steps li{position:relative; display:flex; flex-direction:column; gap:8px; padding:20px 18px; border-radius:var(--r-m); background:rgba(255,255,255,.05)}
+.cn-steps li:not(:last-child)::after{content:"›"; position:absolute; right:-11px; top:50%; transform:translateY(-50%); font-size:22px; color:var(--dark-fg-2); z-index:1}
+@media (max-width:860px){.cn-steps li::after{display:none}}
+.cn-v{font-family:var(--f-display); font-size:clamp(28px,3vw,36px); font-weight:700; letter-spacing:-.04em; line-height:1; white-space:nowrap; font-variant-numeric:tabular-nums}
+.cn-l{font-size:14.5px; color:var(--dark-fg-2); line-height:1.4}
+.cn-final{background:#1A73F0!important}
+.cn-final .cn-l{color:#E3EEFF}
+.punch .case-num .cn-note{margin-top:18px; font-size:13.5px; color:var(--dark-fg-2)}
 
 /* résultats */
 .results{display:grid; gap:16px; grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -329,6 +344,17 @@ textarea.inp{min-height:130px; resize:vertical; line-height:1.5}
       <h2>de travail par an perdus dans les tâches répétitives.</h2>
       <p>40 heures par mois à recopier, relancer ou chercher une information, c'est 480 heures par an : près de 70 jours de travail.</p>
       <small>Calcul présenté au Sommet Virtuel IA, Alegria Academy, 2026</small>
+
+      <div class="case-num">
+        <p class="cn-k">Exemple chiffré · un artisan</p>
+        <ol class="cn-steps">
+          <li><span class="cn-v">40 h</span><span class="cn-l">perdues chaque mois en devis, relances et saisie</span></li>
+          <li><span class="cn-v">480 h</span><span class="cn-l">perdues sur une année</span></li>
+          <li><span class="cn-v">≈ 14&nbsp;000&nbsp;€</span><span class="cn-l">récupérés par an, avec 65&nbsp;% du temps récupérable à 45&nbsp;€ de l'heure chargée</span></li>
+          <li class="cn-final"><span class="cn-v">&lt; 3 mois</span><span class="cn-l">pour amortir 2&nbsp;000&nbsp;€ de mise en place et 150&nbsp;€ d'abonnement mensuel</span></li>
+        </ol>
+        <p class="cn-note">Exemple indicatif. Le calcul de votre entreprise se fait ensemble, à partir de vos propres chiffres.</p>
+      </div>
     </div>
   </section>
 
@@ -571,6 +597,5 @@ $("#contactForm").addEventListener("submit", e => {
   box.innerHTML = `<div class="sent">Votre messagerie devrait s'ouvrir avec votre message. Pensez à cliquer sur Envoyer. Si rien ne s'ouvre, copiez l'adresse ci-dessous et écrivez-nous directement.</div>`;
 });
 </script>
-
 </body>
 </html>
