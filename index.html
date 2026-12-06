@@ -147,7 +147,9 @@ button,input,textarea{font:inherit; color:inherit; letter-spacing:inherit}
 /* résultats */
 .results{display:grid; gap:16px; grid-template-columns:repeat(3,minmax(0,1fr))}
 @media (max-width:860px){.results{grid-template-columns:1fr}}
-.res{background:var(--bg-alt); border-radius:var(--r-l); padding:36px 32px; display:flex; flex-direction:column; gap:10px}
+.res{background:var(--bg-alt); border:1.5px solid var(--blue); border-radius:var(--r-l); padding:34px 30px; display:flex; flex-direction:column; gap:10px; box-shadow:0 10px 30px -18px var(--blue)}
+.res-ico{width:44px; height:44px; border-radius:50%; background:var(--blue); color:var(--blue-ink); display:grid; place-items:center; margin-bottom:10px}
+.res-ico svg{width:22px; height:22px}
 .res-sign{width:48px; height:48px; border-radius:50%; background:var(--blue); color:var(--blue-ink); display:grid; place-items:center; font-family:var(--f-display); font-size:28px; font-weight:600; line-height:1; margin-bottom:8px}
 .res h3{font-size:24px; letter-spacing:-.025em}
 .res p{color:var(--fg-2); font-size:16.5px}
@@ -170,15 +172,22 @@ button,input,textarea{font:inherit; color:inherit; letter-spacing:inherit}
 .point p{color:var(--fg-2); margin-top:4px; font-size:16.5px}
 
 /* méthode */
-.steps{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px}
+.steps{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; position:relative}
+@media (min-width:901px){.steps::before{content:""; position:absolute; left:12%; right:12%; top:47px; height:2px; background:var(--blue); opacity:.35}}
 @media (max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:520px){.steps{grid-template-columns:1fr}}
-.st{background:var(--bg-alt); border-radius:var(--r-m); padding:30px 26px; display:flex; flex-direction:column; gap:10px}
-.st-n{font-size:14px; font-weight:600; color:var(--blue-text)}
-.st h3{font-size:24px; letter-spacing:-.025em}
+.st{position:relative; background:var(--bg-alt); border:1px solid var(--line); border-radius:var(--r-m); padding:30px 26px; display:flex; flex-direction:column; gap:10px}
+.st-n{width:34px; height:34px; border-radius:50%; border:1.5px solid var(--blue); background:var(--bg-alt); color:var(--blue-text); display:grid; place-items:center; font-weight:600; font-size:15px; margin-bottom:8px}
+.st h3{font-size:23px; letter-spacing:-.025em; line-height:1.15}
 .st p{font-size:16px; color:var(--fg-2)}
-.st .dur{margin-top:auto; padding-top:14px; font-size:14px; font-weight:600; color:var(--fg)}
-.steps-note{text-align:center; margin-top:30px; color:var(--fg-2); font-size:16px}
+.st .tag{margin-top:auto; align-self:flex-start; padding:7px 14px; border-radius:980px; background:var(--blue-soft); color:var(--blue-text); font-size:13.5px; font-weight:600; white-space:nowrap}
+.st p{margin-bottom:12px}
+.grad-blue{background:linear-gradient(100deg,#2F86FF 0%,#0058C2 100%); -webkit-background-clip:text; background-clip:text; color:transparent}
+.loop{display:flex; gap:16px; align-items:flex-start; justify-content:center; margin:44px auto 0; max-width:760px}
+.loop-ico{flex:none; width:40px; height:40px; border-radius:12px; background:var(--blue-soft); color:var(--blue-text); display:grid; place-items:center}
+.loop-ico svg{width:22px; height:22px}
+.loop-a{font-family:var(--f-display); font-size:clamp(19px,2vw,22px); font-weight:600; letter-spacing:-.02em; line-height:1.3}
+.loop-b{color:var(--fg-2); font-size:16px; margin-top:4px}
 
 /* passerelle vers les exemples */
 .bridge{background:var(--bg-alt); border-radius:var(--r-l); padding:56px 48px; display:grid; grid-template-columns:minmax(0,1.4fr) auto; gap:32px; align-items:center}
@@ -316,18 +325,22 @@ textarea.inp{min-height:130px; resize:vertical; line-height:1.5}
 
   <section class="band" id="methode">
     <div class="wrap">
-      <div class="sec-head">
+      <div class="sec-head center">
         <p class="eyebrow">La méthode</p>
-        <h2 class="sec-title">Pensé pour vous. Conçu avec vous.</h2>
-        <p class="sec-lead">Nous utilisons le design thinking, une méthode éprouvée qui part des personnes et de leurs vrais problèmes. Nous l'appliquons à l'IA, étape par étape, avec vous.</p>
+        <h2 class="sec-title">Pensé pour vous. <span class="grad-blue">Conçu avec vous.</span></h2>
+        <p class="sec-lead" style="max-width:52ch">Une méthode qui part de votre quotidien, pas de la technologie.</p>
+        <p class="sec-lead" style="max-width:58ch; margin-top:10px">Nous utilisons le design thinking, une méthode éprouvée qui part des personnes et de leurs vrais problèmes. Nous l'appliquons à l'IA, étape par étape, avec vous.</p>
       </div>
-      <div class="steps">
-        <div class="st"><span class="st-n">Étape 1</span><h3>Comprendre</h3><p>Nous établissons ensemble le diagnostic. Nous vous posons les bonnes questions pour repérer ce qui vous fait vraiment perdre du temps.</p><p class="dur">Un premier échange</p></div>
-        <div class="st"><span class="st-n">Étape 2</span><h3>Imaginer</h3><p>Nous choisissons par où commencer et la façon dont nous allons créer ensemble l'outil qui vous correspond.</p><p class="dur">Ensemble</p></div>
-        <div class="st"><span class="st-n">Étape 3</span><h3>Tester</h3><p>Nous construisons l'outil, l'essayons sur vos vrais cas et mesurons le temps réellement gagné.</p><p class="dur">2 semaines</p></div>
-        <div class="st"><span class="st-n">Étape 4</span><h3>Faire évoluer</h3><p>Vous devenez autonome, et nous restons à vos côtés avec un abonnement de suivi pour ajuster l'agent à vos besoins.</p><p class="dur">À votre rythme</p></div>
+      <ol class="steps">
+        <li class="st"><span class="st-n">1</span><h3>Comprendre</h3><p>Voir ce qui marche, ce qui coince et ce qui se répète.</p><span class="tag">Avec vous et vos équipes</span></li>
+        <li class="st"><span class="st-n">2</span><h3>Analyser et prioriser</h3><p>Les chiffres clés, puis les sujets prioritaires.</p><span class="tag">Vous décidez</span></li>
+        <li class="st"><span class="st-n">3</span><h3>Construire et tester</h3><p>L'outil chez vous, ajusté à vos retours.</p><span class="tag">2 semaines d'essai</span></li>
+        <li class="st"><span class="st-n">4</span><h3>Déployer et accompagner</h3><p>Vous êtes autonome, nous restons là.</p><span class="tag">Abonnement de suivi</span></li>
+      </ol>
+      <div class="loop">
+        <span class="loop-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0113.7-5.6L20 8.7"/><path d="M20 4v4.7h-4.7"/><path d="M20 12a8 8 0 01-13.7 5.6L4 15.3"/><path d="M4 20v-4.7h4.7"/></svg></span>
+        <div><p class="loop-a">Et quand vous êtes prêt, nous nous attaquons au sujet suivant.</p><p class="loop-b">Vous pouvez vous arrêter après chaque étape.</p></div>
       </div>
-      <p class="steps-note">Vous pouvez vous arrêter après chaque étape.</p>
     </div>
   </section>
 
@@ -345,12 +358,12 @@ textarea.inp{min-height:130px; resize:vertical; line-height:1.5}
     <div class="wrap">
       <div class="sec-head center">
         <p class="eyebrow">Ce qui change</p>
-        <h2 class="sec-title">Si nous travaillions ensemble.</h2>
+        <h2 class="sec-title">Si nous travaillons ensemble, vous reprenez la main <span class="grad-blue">sur votre temps</span>.</h2>
       </div>
       <div class="results">
-        <div class="res"><span class="res-sign" aria-hidden="true">+</span><h3>Plus de temps pour la stratégie</h3><p>Vous sortez la tête du quotidien pour réfléchir à l'avenir de votre entreprise et la développer.</p></div>
-        <div class="res"><span class="res-sign" aria-hidden="true">−</span><h3>Moins de charge financière</h3><p>Moins d'heures passées sur des tâches à faible valeur, sans recruter pour absorber le volume.</p></div>
-        <div class="res"><span class="res-sign" aria-hidden="true">−</span><h3>Moins de pression opérationnelle</h3><p>Moins d'oublis, de retards et d'urgences de dernière minute. Chacun sait où il en est.</p></div>
+        <div class="res"><span class="res-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><h3>Plus de temps pour la stratégie</h3><p>Vous sortez la tête du quotidien pour réfléchir à l'avenir de votre entreprise et la développer.</p></div>
+        <div class="res"><span class="res-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 17l6-6 4 4 7-7.5"/><path d="M15 7.5h5.5V13"/></svg></span><h3>Votre équipe va plus loin</h3><p>Libérée des tâches répétitives, elle se concentre sur ce qui compte : vos clients, la qualité, les projets.</p></div>
+        <div class="res"><span class="res-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.2-3 7.4-7 9-4-1.6-7-4.8-7-9V6z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg></span><h3>Moins d'urgences au quotidien</h3><p>Moins d'oublis et de retards : chacun sait où il en est, et les imprévus se gèrent sereinement.</p></div>
       </div>
     </div>
   </section>
