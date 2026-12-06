@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="utf-8">
@@ -9,8 +9,9 @@
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#050A16">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230066E0'/%3E%3Ctext x='32' y='42' font-family='Helvetica,Arial,sans-serif' font-size='28' font-weight='700' fill='white' text-anchor='middle'%3EDB%3C/text%3E%3C/svg%3E">
-<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Diba.design.ia</title>
+<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <style>
@@ -254,6 +255,9 @@ textarea.inp{min-height:130px; resize:vertical; line-height:1.5}
 .case .after p{color:var(--fg)}
 .case .after p.more{color:var(--fg-2); margin-top:12px; padding-top:12px; border-top:1px solid var(--line)}
 .side{display:flex; flex-direction:column; gap:10px}
+.case-video{grid-column:1/-1; margin:0; display:flex; flex-direction:column; gap:10px; min-width:0}
+.case-video video{width:100%; max-width:100%; aspect-ratio:16/9; border-radius:var(--r-m); background:#0B1A14; display:block}
+.case-video figcaption{font-size:14px; color:var(--fg-3)}
 .demo{width:100%}
 .demo.soon{background:var(--bg-alt); color:var(--fg-3); cursor:default; border-color:var(--line)}
 .gain{background:var(--blue-soft); border-radius:var(--r-m); padding:20px; display:flex; flex-direction:column; gap:4px}
@@ -437,29 +441,6 @@ textarea.inp{min-height:130px; resize:vertical; line-height:1.5}
     </div>
   </section>
 
-  <section class="band" id="equipe">
-    <div class="wrap">
-      <div class="sec-head center">
-        <p class="eyebrow">L'équipe</p>
-        <h2 class="sec-title">Deux regards complémentaires.</h2>
-        <p class="sec-lead">Le design pour comprendre vos besoins, l'ingénierie pour rendre vos process plus efficaces.</p>
-      </div>
-      <div class="team">
-        <article class="person">
-          <div class="monogram" aria-hidden="true">DB</div>
-          <h3>Diane Barbat</h3>
-          <p class="role">Fondatrice de Diba.design.ia · Service designer et UX/UI designer, spécialisée en IA</p>
-          <p class="txt">Depuis plusieurs années, Diane aide des entreprises à concevoir des services plus simples, en partant de ceux qui les utilisent. Elle mène les entretiens, anime les ateliers et conçoit des outils IA que vos équipes ont vraiment envie d'utiliser.</p>
-        </article>
-        <article class="person">
-          <div class="monogram alt" aria-hidden="true">AR</div>
-          <h3>Arthur Raquin</h3>
-          <p class="role">Ingénieur en performance industrielle · Lean management, Lean Six Sigma, Lean manufacturing</p>
-          <p class="txt">Arthur sait repérer ce qui ralentit une organisation : étapes inutiles, attentes, doublons, erreurs qui se répètent. Formé aux méthodes Lean, il simplifie les process avant de les outiller et mesure les gains obtenus. Avec lui, chaque outil IA s'appuie sur une organisation claire et produit un résultat concret.</p>
-        </article>
-      </div>
-    </div>
-  </section>
 </main>
 
 <!-- ======================= EXEMPLES ======================= -->
@@ -516,7 +497,8 @@ const CASES = [
     before:"Chacun a son Excel, les doublons sont partout et personne ne sait qui a déjà appelé qui.",
     after:"L'agent rassemble les fichiers, supprime les doublons, qualifie les prospects et prépare le premier message. Le lundi, la liste est prête.",
     more:"Il peut aussi créer un fichier Excel partagé ou un site accessible à tout moment, sur ordinateur ou sur téléphone. Chaque commercial y retrouve ses tâches et sa sélection de clients à voir. Après chaque visite, il note son retour en direct : rendez-vous fait, visite reportée, client déjà équipé chez un concurrent… Toute l'équipe voit où en est chaque client. L'outil peut aussi intégrer un module de rédaction rapide des devis.",
-    gain:"7 h", demo:{ label:"Voir", url:"" } },
+    gain:"7 h", demo:{ label:"Voir la démo", url:"" },
+    video:{ src:"videos/suivi-commercial.mp4", poster:"videos/suivi-commercial.jpg", caption:"Démonstration : un outil de suivi commercial conçu sur mesure pour une équipe terrain. Données fictives." } },
   { trade:"Plombier à son compte", title:"Il ne peut pas décrocher quand il est sous un évier.",
     before:"Les appels tombent en pleine intervention. Le soir, il rappelle, cale les rendez-vous et oublie des devis.",
     after:"L'agent répond à chaque appel, repère les urgences, cale le rendez-vous dans son agenda et lui envoie un résumé par SMS.",
@@ -534,14 +516,23 @@ const CASES = [
     after:"Le client envoie une photo de sa pièce et voit le carrelage posé, avec les quantités. Dès qu'il valide le rendu, le devis est généré automatiquement. Le vendeur reprend la main pour conclure.",
     gain:"5 h", demo:{ label:"Essayer", url:"" } }
 ];
-$("#cases").innerHTML = CASES.map(c => `
+$("#cases").innerHTML = CASES.map((c, i) => `
   <article class="case">
     <div class="before"><p class="trade">${esc(c.trade)}</p><h3>${esc(c.title)}</h3><p>${esc(c.before)}</p></div>
     <div class="after"><p class="lbl">Avec son agent</p><p>${esc(c.after)}</p>${c.more ? `<p class="more">${esc(c.more)}</p>` : ""}</div>
-    <div class="side"><div class="gain"><span class="k">Temps rendu</span><span class="v">≈ ${esc(c.gain)}</span><span class="s">par semaine</span></div>${c.demo ? (c.demo.url
+    <div class="side"><div class="gain"><span class="k">Temps rendu</span><span class="v">≈ ${esc(c.gain)}</span><span class="s">par semaine</span></div>${c.video
+      ? `<button type="button" class="btn btn-primary demo" data-play="vid-${i}">${esc(c.demo.label)}</button>`
+      : c.demo ? (c.demo.url
       ? `<a class="btn btn-primary demo" href="${esc(c.demo.url)}" target="_blank" rel="noopener">${esc(c.demo.label)}</a>`
       : `<span class="btn demo soon" aria-disabled="true">${esc(c.demo.label)} · bientôt</span>`) : ""}</div>
+    ${c.video ? `<figure class="case-video"><video id="vid-${i}" controls playsinline preload="metadata" poster="${esc(c.video.poster)}"><source src="${esc(c.video.src)}" type="video/mp4">Votre navigateur ne peut pas lire cette vidéo.</video><figcaption>${esc(c.video.caption)}</figcaption></figure>` : ""}
   </article>`).join("");
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-play]"); if (!b) return;
+  const v = document.getElementById(b.dataset.play); if (!v) return;
+  v.scrollIntoView({ behavior:"smooth", block:"center" });
+  const p = v.play(); if (p && p.catch) p.catch(() => {});
+});
 
 /* ---------- onglets : Accueil / Exemples ---------- */
 function route(){
